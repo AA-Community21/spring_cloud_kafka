@@ -1,0 +1,21 @@
+spring:
+  cloud:
+    stream:
+        default-binder: kafka
+        default:
+          content-type: application/json
+          producer:
+            partition-count: 6
+        kafka:
+          binder:
+            brokers: localhost:9092
+        bindings:
+          DemoTestingCloud_publish:
+            destination: demo-testing-topic
+          AnotherTestingCloud_publish:
+            destination: another-testing-topic
+
+com:
+  kaffyCloud:
+    interceptor:
+      enabled: false

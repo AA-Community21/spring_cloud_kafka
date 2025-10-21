@@ -1,0 +1,43 @@
+server:
+  port: 8081
+spring:
+  cloud:
+    function:
+      definition: kafkaMessageConsumer;anotherKafkaMessageConsumer;
+    stream:
+      default:
+        content-type: application/json
+        consumer:
+          concurrency: 3
+      function:
+        bindings:
+          kafkaMessageConsumer-in-0: kafkaMessageConsumer_subscribe
+          anotherKafkaMessageConsumer-in-0: anotherKafkaMessageConsumer_subscribe
+
+      kafka:
+        binder:
+          brokers: localhost:9092
+        bindings:
+          kafkaMessageConsumer_subscribe:
+            consumer:
+              auto-offset-reset: earliest
+              enable-auto-commit: true
+          anotherKafkaMessageConsumer_subscribe:
+            consumer:
+              auto-offset-reset: earliest
+              enable-auto-commit: true
+      bindings:
+        kafkaMessageConsumer_subscribe:
+          destination: demo-testing-topic
+          group: demo-testing-group
+#          error-handler-definition:
+
+        anotherKafkaMessageConsumer_subscribe:
+          destination: another-testing-topic
+          group: another-testing-group
+#          error-handler-definition:
+
+com:
+  kaffyCloud:
+      interceptor:
+           enabled: false
