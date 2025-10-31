@@ -4,18 +4,16 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.inject.Inject;
 import org.slf4j.Logger;
-import org.springframework.cloud.stream.binder.ConsumerProperties;
 import org.springframework.cloud.stream.binder.ProducerProperties;
 import org.springframework.cloud.stream.config.BindingProperties;
 import org.springframework.cloud.stream.config.BindingServiceProperties;
-import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
 import org.springframework.messaging.support.ChannelInterceptor;
 
 import java.util.Map;
 import java.util.Optional;
 
-import static com.kaffyCloud.kafproducer.utility.CommonUitility.*;
+import static com.kaffyCloud.kafproducer.utility.CommonUtility.*;
 
 public class MessageInterceptor implements ChannelInterceptor {
 

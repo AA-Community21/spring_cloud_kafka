@@ -2,7 +2,6 @@ package com.kaffyCloud.kafproducer.utility;
 
 import io.micrometer.common.util.StringUtils;
 import org.springframework.cloud.stream.config.BindingProperties;
-import org.springframework.cloud.stream.messaging.DirectWithAttributesChannel;
 import org.springframework.integration.channel.AbstractMessageChannel;
 import org.springframework.messaging.MessageChannel;
 import org.springframework.messaging.MessageHeaders;
@@ -11,9 +10,9 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class CommonUitility {
+public class CommonUtility {
 
-    private CommonUitility() {
+    private CommonUtility() {
 
     }
 
